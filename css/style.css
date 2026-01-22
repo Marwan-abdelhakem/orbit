@@ -1,0 +1,109 @@
+/* Global Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8f9fa;
+    /* Light Gray Background */
+}
+
+/* Navbar Styles */
+.navbar-brand {
+    font-weight: 700;
+    color: #ff9900 !important;
+    /* Orange Text */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    color: #ff4757;
+    /* Red/Pink accent for the bag */
+    font-size: 1.5rem;
+}
+
+/* Hero Section Styles */
+.hero-section {
+    background-color: #ff9900;
+    /* Main Orange */
+    /* Placeholder for background pattern */
+    background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+    color: white;
+    padding: 60px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-img {
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Product Card Styles */
+.product-card {
+    border: none;
+    background: white;
+    border-radius: 12px;
+    transition: transform 0.2s;
+    cursor: pointer;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+.img-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+.card-img-top {
+    height: 250px;
+    object-fit: cover;
+    width: 100%;
+}
+
+/* Heart Icon Styling */
+.wishlist-icon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ccc;
+    /* لون رمادي في البداية */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.wishlist-icon:hover {
+    background-color: #f0f0f0;
+}
+
+/* كلاس هنضيفه بالـ JS لما اليوزر يدوس */
+.wishlist-icon.active {
+    color: #dc3545;
+    /* أحمر */
+    background-color: #ffe6e6;
+}
+
+.price-text {
+    font-weight: 700;
+    color: #333;
+}
+
+.product-desc {
+    font-size: 0.85rem;
+    color: #6c757d;
+}

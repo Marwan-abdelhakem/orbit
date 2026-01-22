@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonials Section</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* * 2. تنسيقات الـ CSS (Custom Styling)
+         */
+        :root {
+            --primary-blue: #0ea5e9;
+            /* الأزرق بتاع الزرار */
+            --light-bg: #f0f9ff;
+            /* خلفية السكشن الفاتحة */
+            --text-dark: #1e293b;
+            /* لون العناوين */
+            --text-muted: #64748b;
+            /* لون النصوص الفرعية */
+            --card-radius: 20px;
+            /* تدويرة الكروت */
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            /* مساحة وهمية فوق عشان نجرب الاسكرول */
+            padding-top: 100vh;
+            padding-bottom: 50vh;
+        }
+
+        /* تنسيق السكشن الأساسي */
+        .testimonials-section {
+            background-color: var(--light-bg);
+            padding: 100px 0;
+            overflow: hidden;
+            /* عشان العناصر مطلعش بره */
+        }
+
+        /* --- Scroll Reveal Animation Start --- */
+        /* الحالة المبدأية: مخفي ومزقزح لتحت 50 بكسل */
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        /* الحالة النشطة: لما الجافاسكريبت يضيف الكلاس ده */
+        .reveal-element.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Scroll Reveal Animation End --- */
+
+        /* Header Centered Title */
+        .section-header-title {
+            color: var(--text-dark);
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        /* الخط الأزرق الصغير تحت العنوان الرئيسي */
+        .section-header-title::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary-blue);
+            margin: 8px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- Left Column Styles --- */
+        /* مجموعة الصور المتداخلة (Avatar Group) */
+        .avatar-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .avatar-group img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            margin-left: -15px;
+            /* عشان يدخلوا في بعض */
+            object-fit: cover;
+        }
+
+        .avatar-group img:first-child {
+            margin-left: 0;
+        }
+
+        .avatar-count {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: var(--primary-blue);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            border: 3px solid #fff;
+            margin-left: -15px;
+            z-index: 5;
+        }
+
+        /* بادج العملاء (Satisfied Clients) */
+        .badge-clients {
+            background-color: #e0f2fe;
+            color: #0369a1;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .main-heading {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .description-text {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* زرار الـ CTA */
+        .btn-custom {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s ease, background-color 0.3s;
+        }
+
+        .btn-custom:hover {
+            background-color: #0284c7;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* --- Right Column (Swiper Cards) --- */
+        .swiper {
+            padding: 20px;
+            /* مساحة عشان الـ Shadow مايتقطعش */
+            padding-bottom: 50px;
+            /* مساحة للـ Pagination */
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: var(--card-radius);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+            height: 100%;
+            position: relative;
+        }
+
+        /* النجوم */
+        .stars {
+            color: #f59e0b;
+            /* أصفر */
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        /* أيقونة الاقتباس (Quote Icon) */
+        .quote-icon-bg {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 40px;
+            height: 40px;
+            background-color: #e0f2fe;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 20px;
+        }
+
+        .review-text {
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        /* بروفايل المستخدم جوا الكارت */
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 20px;
+        }
+
+        .user-profile img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .user-info h6 {
+            margin: 0;
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 16px;
+        }
+
+        .user-info span {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Swiper Pagination Dots */
+        .swiper-pagination-bullet {
+            width: 10px;
+            height: 10px;
+            background: #cbd5e1;
+            opacity: 1;
+        }
+
+        .swiper-pagination-bullet-active {
+            background: var(--primary-blue);
+            width: 25px;
+            /* عشان تبقى عريضة زي التصميم */
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container text-center py-5">
+        <h2 class="text-muted">انزل تحت شوية عشان تشوف السكشن بالحركة 👇</h2>
+        <i class="bi bi-arrow-down fs-1 text-primary"></i>
+    </div>
+
+
+    <section class="testimonials-section reveal-element" id="testimonials">
+        <div class="container">
+
+            <div class="text-center mb-5">
+                <h2 class="section-header-title">Testimonials</h2>
+                <p class="text-secondary small">Necessitatibus eius consequatur ex aliquid fuga eum quidem.</p>
+            </div>
+
+            <div class="row align-items-center">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+
+                    <div class="avatar-group">
+                        <img src="https://i.pravatar.cc/150?img=11" alt="User">
+                        <img src="https://i.pravatar.cc/150?img=5" alt="User">
+                        <img src="https://i.pravatar.cc/150?img=3" alt="User">
+                        <img src="https://i.pravatar.cc/150?img=9" alt="User">
+                        <div class="avatar-count">+2.5k</div>
+                    </div>
+
+                    <div class="badge-clients">
+                        <i class="bi bi-heart-fill"></i> SATISFIED CLIENTS
+                    </div>
+
+                    <h2 class="main-heading">Discover What Our Clients Say About Us</h2>
+                    <p class="description-text">
+                        Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute
+                        irure dolor in reprehenderit in voluptate velit esse.
+                    </p>
+
+                    <a href="#" class="btn btn-custom">
+                        View All Reviews <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="swiper mySwiper">
+                        <div class="swiper-wrapper">
+
+                            <div class="swiper-slide">
+                                <div class="testimonial-card">
+                                    <div class="stars">
+                                        <i class="bi bi-star-fill"></i> <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i> <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                    </div>
+                                    <div class="quote-icon-bg">
+                                        <i class="bi bi-quote"></i>
+                                    </div>
+                                    <p class="review-text">
+                                        "Ut enim ad minima veniam quis nostrum exercitationem ullam corporis suscipit
+                                        laboriosam nisi ut aliquid ex ea commodo consequatur reprehenderit."
+                                    </p>
+                                    <div class="user-profile">
+                                        <img src="https://i.pravatar.cc/150?img=44" alt="Olivia">
+                                        <div class="user-info">
+                                            <h6>Olivia Chen</h6>
+                                            <span>Operations Manager</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <div class="testimonial-card">
+                                    <div class="stars">
+                                        <i class="bi bi-star-fill"></i> <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i> <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                    </div>
+                                    <div class="quote-icon-bg">
+                                        <i class="bi bi-quote"></i>
+                                    </div>
+                                    <p class="review-text">
+                                        "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit sed
+                                        quia consequuntur magni dolores eos qui ratione voluptatem."
+                                    </p>
+                                    <div class="user-profile">
+                                        <img src="https://i.pravatar.cc/150?img=32" alt="Sophia">
+                                        <div class="user-info">
+                                            <h6>Sophia Anderson</h6>
+                                            <span>Marketing Director</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <div class="testimonial-card">
+                                    <div class="stars">
+                                        <i class="bi bi-star-fill"></i> <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i> <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                    </div>
+                                    <div class="quote-icon-bg">
+                                        <i class="bi bi-quote"></i>
+                                    </div>
+                                    <p class="review-text">
+                                        "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
+                                        fugiat nulla pariatur. Excepteur sint occaecat cupidatat."
+                                    </p>
+                                    <div class="user-profile">
+                                        <img src="https://i.pravatar.cc/150?img=12" alt="Mark">
+                                        <div class="user-info">
+                                            <h6>Mark Wilson</h6>
+                                            <span>Tech Lead</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+    <script>
+        // 4. JavaScript Logic
+
+        /* --- 1. إعدادات السلايدر (Swiper) --- */
+        var swiper = new Swiper(".mySwiper", {
+            slidesPerView: 1,      // في الموبايل يعرض كارت واحد
+            spaceBetween: 30,      // مسافة بين الكروت
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            breakpoints: {
+                992: {
+                    slidesPerView: 2, // في اللابتوب يعرض كارتين
+                },
+            },
+        });
+
+        /* --- 2. كود حركة الظهور عند السكرول (Scroll Reveal) --- */
+
+        // بنعمل مراقب (Observer) يشوف العنصر ظهر في الشاشة ولا لأ
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                // لو العنصر ظهر في الشاشة
+                if (entry.isIntersecting) {
+                    // ضيف كلاس active اللي بيخلي الـ Opacity 1
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.1 // يبدأ الحركة لما 10% من السكشن يظهر
+        });
+
+        // بنحدد العنصر اللي هنراقبه
+        const hiddenElement = document.querySelector('.reveal-element');
+        observer.observe(hiddenElement);
+
+    </script>
+</body>
+
+</html>
